@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Замовлення книги</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Замовлення книги</h1>
+      <nav role="navigation" aria-label="Меню книгарні">
+        <ul>
+          <li><a href="#">Головна</a></li>
+          <li><a href="#">Каталог</a></li>
+          <li><a href="#">Контакти</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <form class="order-form">
+        <label for="name">Ім’я:</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          required
+          minlength="2"
+          aria-required="true"
+          aria-describedby="name-error"
+        />
+        <span id="name-error" aria-live="polite">Введіть ім’я</span>
+
+        <label for="surname">Прізвище:</label>
+        <input
+          type="text"
+          id="surname"
+          name="surname"
+          required
+          minlength="2"
+          aria-required="true"
+          aria-describedby="surname-error"
+        />
+        <span id="surname-error" aria-live="polite">Введіть прізвище</span>
+
+        <label for="tel">Телефон:</label>
+        <input
+          type="tel"
+          id="tel"
+          name="tel"
+          pattern="\+380[0-9]{9}"
+          required
+          aria-required="true"
+          aria-describedby="tel-error"
+        />
+        <span id="tel-error" aria-live="polite">Формат: +380123456789</span>
+
+        <label for="email">Email:</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          aria-required="true"
+          aria-describedby="email-error"
+        />
+        <span id="email-error" aria-live="polite">Введіть коректну email-адресу</span>
+
+        <label for="region">Область:</label>
+        <select id="region" name="region" required aria-required="true">
+          <option value="">Оберіть область</option>
+          <option value="kyiv">Київська</option>
+          <option value="lviv">Львівська</option>
+          <option value="odesa">Одеська</option>
+        </select>
+
+        <label for="city">Місто:</label>
+        <select id="city" name="city" required aria-required="true">
+          <option value="">Оберіть місто</option>
+          <option value="kyiv">Київ</option>
+          <option value="lviv">Львів</option>
+          <option value="odesa">Одеса</option>
+        </select>
+
+        <fieldset>
+          <legend>Спосіб доставки:</legend>
+          <label>
+            <input type="radio" name="delivery" value="courier" required aria-required="true" />
+            Кур’єр
+          </label>
+          <label>
+            <input type="radio" name="delivery" value="post" required aria-required="true" />
+            Пошта
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Спосіб оплати:</legend>
+          <label>
+            <input type="radio" name="payment" value="card" required aria-required="true" />
+            Картка
+          </label>
+          <label>
+            <input type="radio" name="payment" value="cash" required aria-required="true" />
+            Готівка
+          </label>
+        </fieldset>
+
+        <label>
+          <input type="checkbox" required aria-label="Ознайомлений з умовами" aria-required="true" />
+          Підтверджую ознайомлення з умовами
+        </label>
+
+        <button type="submit" aria-label="Оформити замовлення">Оформити</button>
+      </form>
+
+      <aside>
+        <h2>1984</h2>
+        <img src="img/book-1984.jpg" alt="Обкладинка книги 1984" />
+        <p><strong>Ціна:</strong> 250 грн</p>
+        <p><strong>Статус:</strong> В наявності</p>
+        <p>
+          <strong>Гарантія:</strong> 14 днів на повернення <br />
+          <strong>Постачальник:</strong> Видавництво X
+        </p>
+      </aside>
+    </main>
+
+    <footer>
+      <p>© 2025 Книгарня</p>
+    </footer>
+  </body>
+</html>
